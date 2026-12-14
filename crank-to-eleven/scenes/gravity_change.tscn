@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://de7o44xsbg53g"]
+
+[ext_resource type="Script" uid="uid://csnjcobh7em1g" path="res://scripts/gravity_change.gd" id="1_unktp"]
+[ext_resource type="Texture2D" uid="uid://g7a32qqr5wuo" path="res://assets/sprites/colored-transparent_packed.png" id="2_2ekyy"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4kxuq"]
+size = Vector2(16, 16)
+
+[node name="Area2D" type="Area2D" unique_id=1016572236]
+script = ExtResource("1_unktp")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1667162050]
+texture = ExtResource("2_2ekyy")
+region_enabled = true
+region_rect = Rect2(768, 240, 16, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=728678030]
+shape = SubResource("RectangleShape2D_4kxuq")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

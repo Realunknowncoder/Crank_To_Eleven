@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://curct2ql6c32e"]
+
+[ext_resource type="Script" uid="uid://d0ou837yrdkdm" path="res://scripts/key.gd" id="1_fttkb"]
+[ext_resource type="Texture2D" uid="uid://g7a32qqr5wuo" path="res://assets/sprites/colored-transparent_packed.png" id="2_wy8tx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4kxuq"]
+size = Vector2(14, 14)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wy8tx"]
+atlas = ExtResource("2_wy8tx")
+region = Rect2(512, 176, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4kxuq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wy8tx")
+}],
+"loop": 1,
+"name": &"normal",
+"speed": 5.0
+}]
+
+[node name="Area2D" type="Area2D" unique_id=1546460268]
+script = ExtResource("1_fttkb")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1480196545]
+shape = SubResource("RectangleShape2D_4kxuq")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1798917418]
+sprite_frames = SubResource("SpriteFrames_4kxuq")
+animation = &"normal"
+autoplay = "normal"
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -1,0 +1,210 @@
+[gd_scene format=3 uid="uid://wk2jyu72imul"]
+
+[ext_resource type="Texture2D" uid="uid://sv43rbwiw3ah" path="res://assets/sprites/player-export.png" id="1_3vyb7"]
+[ext_resource type="Script" uid="uid://c16bxh85so24" path="res://scripts/player.gd" id="1_g2els"]
+[ext_resource type="FontFile" uid="uid://dpg3lib6g11yw" path="res://assets/FONTS/PixelifySans-VariableFont_wght.ttf" id="2_dqkch"]
+[ext_resource type="AudioStream" uid="uid://4ydf3ypurxyr" path="res://assets/sounds/8-bit2.wav" id="2_fjrip"]
+[ext_resource type="AudioStream" uid="uid://pmwlsvkkfcm0" path="res://assets/sounds/click1.wav" id="3_smehm"]
+[ext_resource type="Script" uid="uid://brhh5f0eqsbrr" path="res://scripts/button.gd" id="4_dqkch"]
+[ext_resource type="Script" uid="uid://c2idmjakfvtot" path="res://scripts/yellow.gd" id="8_smehm"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4kxuq"]
+size = Vector2(12, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_onrkg"]
+atlas = ExtResource("1_3vyb7")
+region = Rect2(24, 12, 12, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i3pqv"]
+atlas = ExtResource("1_3vyb7")
+region = Rect2(24, 0, 12, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hqtel"]
+atlas = ExtResource("1_3vyb7")
+region = Rect2(12, 0, 12, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sweqy"]
+atlas = ExtResource("1_3vyb7")
+region = Rect2(0, 12, 12, 12)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4kxuq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_onrkg")
+}],
+"loop": 1,
+"name": &"fall",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i3pqv")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hqtel")
+}],
+"loop": 1,
+"name": &"jump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sweqy")
+}],
+"loop": 1,
+"name": &"move",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mti6b"]
+size = Vector2(422, 339)
+
+[sub_resource type="Gradient" id="Gradient_mti6b"]
+offsets = PackedFloat32Array(0, 0.5222222, 0.70555556)
+colors = PackedColorArray(1, 1, 1, 0, 0.627451, 0.5647059, 0.38431373, 0, 0.49803922, 0.4117647, 0.16862746, 1)
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=1326891195]
+script = ExtResource("1_g2els")
+
+[node name="8Bit2" type="AudioStreamPlayer" parent="." unique_id=1371473694]
+stream = ExtResource("2_fjrip")
+
+[node name="Click1" type="AudioStreamPlayer" parent="." unique_id=1540008821]
+stream = ExtResource("3_smehm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1164145134]
+scale = Vector2(3, 3)
+shape = SubResource("RectangleShape2D_4kxuq")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1188936777]
+z_index = 5
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_4kxuq")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="Area2D" type="Area2D" parent="." unique_id=219199556]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=638745615]
+position = Vector2(-2, 5.5)
+shape = SubResource("RectangleShape2D_mti6b")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1133942351]
+scale = Vector2(0.88105726, 0.88105726)
+
+[node name="Label2" type="Label" parent="Camera2D" unique_id=1615089551]
+z_index = 14
+offset_left = -626.52
+offset_top = -333.69
+offset_right = -438.52002
+offset_bottom = -296.69
+theme_override_fonts/font = ExtResource("2_dqkch")
+theme_override_font_sizes/font_size = 30
+text = "ysgcyhudhgh"
+
+[node name="ColorRect" type="ColorRect" parent="Camera2D" unique_id=884062790]
+offset_left = -653.76
+offset_top = -368.875
+offset_right = -413.13998
+offset_bottom = -266.725
+color = Color(0.20871013, 0.20871016, 0.20871013, 1)
+
+[node name="Panel" type="ColorRect" parent="Camera2D" unique_id=298844321]
+visible = false
+self_modulate = Color(0.49992287, 0, 0.028045403, 1)
+z_index = 19
+offset_left = -658.3
+offset_top = -371.145
+offset_right = 653.75995
+offset_bottom = 373.415
+
+[node name="Label" type="Label" parent="Camera2D/Panel" unique_id=589953753]
+z_index = 11
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -86.827515
+offset_top = 40.86
+offset_right = 111.172485
+offset_bottom = 194.86002
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.8628843, 0.00024996707, 0.032291595, 1)
+theme_override_fonts/font = ExtResource("2_dqkch")
+theme_override_font_sizes/font_size = 42
+text = "  YOU DIED"
+
+[node name="Label2" type="Label" parent="Camera2D/Panel" unique_id=779718772]
+z_index = 21
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -80.017456
+offset_top = 454.0
+offset_right = 117.982544
+offset_bottom = 608.0
+grow_horizontal = 2
+scale = Vector2(2.43, 2.43)
+theme_override_fonts/font = ExtResource("2_dqkch")
+theme_override_font_sizes/font_size = 20
+text = "retry"
+
+[node name="Button" type="Button" parent="Camera2D/Panel" unique_id=873345329]
+z_index = 20
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -89.66498
+offset_top = 95.90747
+offset_right = -56.204773
+offset_bottom = 104.573456
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(4.715, 4.715)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/h_separation = 0
+theme_override_constants/icon_max_width = 0
+theme_override_constants/align_to_largest_stylebox = 1
+theme_override_fonts/font = ExtResource("2_dqkch")
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("4_dqkch")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=2019367377]
+scale = Vector2(3, 3)
+emitting = false
+amount = 20
+lifetime = 0.5
+one_shot = true
+explosiveness = 1.0
+direction = Vector2(0, 0)
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 100.0
+initial_velocity_max = 100.0
+scale_amount_min = 10.0
+scale_amount_max = 10.0
+color = Color(0.39195496, 0.391955, 9.62615e-08, 1)
+
+[node name="yellow" type="Line2D" parent="." unique_id=975767751]
+top_level = true
+width = 5.0
+default_color = Color(0.42393893, 0.2988091, 0.10591819, 1)
+gradient = SubResource("Gradient_mti6b")
+script = ExtResource("8_smehm")
+decay_speed = 1.0
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]
+[connection signal="pressed" from="Camera2D/Panel/Button" to="Camera2D/Panel/Button" method="_on_pressed"]

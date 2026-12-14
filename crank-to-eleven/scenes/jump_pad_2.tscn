@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://bgq51n5h0ri2v"]
+
+[ext_resource type="Script" uid="uid://cg6tehaxls3ut" path="res://scripts/jump_pad_2.gd" id="1_gvcsx"]
+[ext_resource type="Texture2D" uid="uid://g7a32qqr5wuo" path="res://assets/sprites/colored-transparent_packed.png" id="2_in00r"]
+[ext_resource type="AudioStream" uid="uid://h7tngbqwq2r0" path="res://assets/sounds/8-bit1.wav" id="2_txspy"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4kxuq"]
+size = Vector2(34, 32)
+
+[node name="Area2D" type="Area2D" unique_id=1533033046]
+script = ExtResource("1_gvcsx")
+
+[node name="8Bit1" type="AudioStreamPlayer" parent="." unique_id=1118839055]
+stream = ExtResource("2_txspy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=423760224]
+shape = SubResource("RectangleShape2D_4kxuq")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=208078746]
+texture = ExtResource("2_in00r")
+region_enabled = true
+region_rect = Rect2(464, 192, 16, 16)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://ch8n6p5h7jisw"]
+
+[ext_resource type="Texture2D" uid="uid://g7a32qqr5wuo" path="res://assets/sprites/colored-transparent_packed.png" id="1_acetd"]
+[ext_resource type="Script" uid="uid://cgu1lwyigok6u" path="res://scripts/pad.gd" id="1_sqfiy"]
+[ext_resource type="AudioStream" uid="uid://pmwlsvkkfcm0" path="res://assets/sounds/click1.wav" id="3_t6n0v"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4kxuq"]
+size = Vector2(14, 14)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sqfiy"]
+atlas = ExtResource("1_acetd")
+region = Rect2(352, 80, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t6n0v"]
+atlas = ExtResource("1_acetd")
+region = Rect2(336, 80, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kt18w"]
+atlas = ExtResource("1_acetd")
+region = Rect2(352, 80, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2pflq"]
+atlas = ExtResource("1_acetd")
+region = Rect2(368, 80, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_18eyw"]
+atlas = ExtResource("1_acetd")
+region = Rect2(352, 80, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4kxuq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sqfiy")
+}],
+"loop": 1,
+"name": &"normal",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t6n0v")
+}],
+"loop": 1,
+"name": &"pressed",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kt18w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2pflq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_18eyw")
+}],
+"loop": 0,
+"name": &"pushed",
+"speed": 5.0
+}]
+
+[node name="Area2D" type="Area2D" unique_id=1546460268]
+script = ExtResource("1_sqfiy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1480196545]
+shape = SubResource("RectangleShape2D_4kxuq")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1798917418]
+sprite_frames = SubResource("SpriteFrames_4kxuq")
+animation = &"pushed"
+autoplay = "normal"
+frame = 1
+frame_progress = 1.0
+
+[node name="Click1" type="AudioStreamPlayer" parent="." unique_id=1223124562]
+stream = ExtResource("3_t6n0v")
+pitch_scale = 0.5
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]
